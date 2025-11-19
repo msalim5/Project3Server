@@ -1,62 +1,68 @@
-import javafx.animation.FadeTransition;
-import javafx.animation.PauseTransition;
-import javafx.animation.RotateTransition;
-import javafx.animation.SequentialTransition;
 import javafx.application.Application;
-
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.util.Duration;
+import javafx.stage.WindowEvent;
 
+//public class JavaFXTemplate extends Application {
+//
+//    private Server serverConnection;
+//    private ListView<String> serverMessages;
+//
+//    public static void main(String[] args) {
+//        launch(args);
+//    }
+//
+//    @Override
+//    public void start(Stage primaryStage) {
+//        primaryStage.setTitle("Project 3 - Server");
+//
+//        serverMessages = new ListView<>();
+//
+//        BorderPane root = new BorderPane();
+//        root.setPadding(new Insets(20));
+//        root.setCenter(serverMessages);
+//        root.setStyle("-fx-background-color: coral");
+//
+//        Scene scene = new Scene(root, 600, 400);
+//        primaryStage.setScene(scene);
+//
+//        serverConnection = new Server(data -> {
+//            Platform.runLater(() -> {
+//                serverMessages.getItems().add(data.toString());
+//            });
+//        });
+//
+//        primaryStage.setOnCloseRequest((WindowEvent t) -> {
+//            Platform.exit();
+//            System.exit(0);
+//        });
+//
+//        primaryStage.show();
+//    }
+//}
 
 public class JavaFXTemplate extends Application {
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-		launch(args);
-	}
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("server-home.fxml"));
+        Parent root = loader.load();
 
-	//feel free to remove the starter code from this method
-	@Override
-	public void start(Stage primaryStage) throws Exception {
-		// TODO Auto-generated method stub
-		primaryStage.setTitle("Welcome to JavaFX");
-		
-		 Rectangle rect = new Rectangle (100, 40, 100, 100);
-	     rect.setArcHeight(50);
-	     rect.setArcWidth(50);
-	     rect.setFill(Color.VIOLET);
+        Scene scene = new Scene(root, 600, 400);
+        scene.getStylesheets().add(getClass().getResource("server-home.css").toExternalForm());
 
-	     RotateTransition rt = new RotateTransition(Duration.millis(5000), rect);
-	     rt.setByAngle(270);
-	     rt.setCycleCount(4);
-	     rt.setAutoReverse(true);
-	     SequentialTransition seqTransition = new SequentialTransition (
-	         new PauseTransition(Duration.millis(500)),
-	         rt
-	     );
-	     seqTransition.play();
-	     
-	     FadeTransition ft = new FadeTransition(Duration.millis(5000), rect);
-	     ft.setFromValue(1.0);
-	     ft.setToValue(0.3);
-	     ft.setCycleCount(4);
-	     ft.setAutoReverse(true);
+        primaryStage.setTitle("Server Home");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
 
-	     ft.play();
-	     BorderPane root = new BorderPane();
-	     root.setCenter(rect);
-	     
-	     Scene scene = new Scene(root, 700,700);
-			primaryStage.setScene(scene);
-			primaryStage.show();
-		
-				
-		
-	}
-
+    public static void main(String[] args) {
+        launch(args);
+    }
 }

@@ -1,0 +1,41 @@
+.root {
+    -fx-background-color: #0f2a19;
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-text-fill: #f7f09a;
+}
+
+.label {
+    -fx-text-fill: #f7f09a;
+}
+
+.title-label {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffe600;
+}
+
+.button {
+    -fx-background-color: #1e4028;
+    -fx-text-fill: #ffe600;
+    -fx-font-size: 16px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 20px;
+}
+
+.button:hover {
+    -fx-background-color: #295c3a;
+}
+
+.text-field {
+    -fx-background-color: #1b3824;
+    -fx-text-fill: #f7f09a;
+    -fx-background-radius: 5px;
+    -fx-border-color: #3c6e4a;
+    -fx-border-radius: 5px;
+    -fx-padding: 6px;
+}
+
+.text-field:focused {
+    -fx-border-color: #ffe600;
+}
